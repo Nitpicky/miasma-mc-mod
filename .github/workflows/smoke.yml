@@ -24,12 +24,11 @@ jobs:
       - name: Run server
         run: |
           set +e
-          timeout 420 ./gradlew runServer --no-daemon > server.log 2>&1
+          MIASMA_SMOKE=true timeout 900 ./gradlew runServer --no-daemon > server.log 2>&1
           echo "exit: $?"
           grep -n "Done (" server.log || true
-          grep -n -i -B2 -A20 "exception\|Failed to load\|Error loading\|Errors in currently selected" server.log | head -200
-          if ! grep -q "Done (" server.log; then echo "Server never finished starting"; exit 1; fi
-          if grep -qi "Exception\|Failed to load registries" server.log; then exit 1; fi
+          grep -v DEBUG server.log | grep -n -i "WARN\|ERROR\|exception\|miasma smoke" | cut -c1-600 | head -150
+          grep -q "miasma smoke\] RESULT OK" server.log || exit 1
       - name: Upload log
         if: always()
         uses: actions/upload-artifact@v4

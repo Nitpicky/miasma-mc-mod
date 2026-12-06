@@ -61,6 +61,7 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+            systemProperty 'miasma.smoke', System.getenv('MIASMA_SMOKE') ?: 'false'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 

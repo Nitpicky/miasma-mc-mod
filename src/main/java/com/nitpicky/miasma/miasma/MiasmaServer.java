@@ -114,6 +114,7 @@ public final class MiasmaServer {
         overworld = e.getServer().overworld();
         active = isUnderground(overworld);
         data = overworld.getDataStorage().computeIfAbsent(MiasmaWorldData.factory(), MiasmaWorldData.NAME);
+        if (active && Boolean.getBoolean("miasma.smoke")) SmokeTest.run(e.getServer(), overworld);
     }
 
     private static void stopped(ServerStoppedEvent e) {
