@@ -92,7 +92,7 @@ public final class MiasmaServer {
         bus.addListener(MiasmaServer::rightClickItem);
         bus.addListener(MiasmaServer::leftClickBlock);
         bus.addListener(MiasmaServer::attack);
-        bus.addListener(MiasmaServer::clone);
+        bus.addListener(MiasmaServer::onClone);
         bus.addListener(MiasmaServer::logout);
         bus.addListener(MiasmaServer::startTracking);
     }
@@ -232,7 +232,7 @@ public final class MiasmaServer {
             e.setCanceled(true);
     }
 
-    private static void clone(PlayerEvent.Clone e) {
+    private static void onClone(PlayerEvent.Clone e) {
         if (!e.isWasDeath() || !(e.getEntity() instanceof ServerPlayer np)) return;
         if (e.getOriginal().getData(ModReg.CARRYING.get())) {
             float fuel = (float) (double) MiasmaConfig.RESPAWN_FUEL.get();
