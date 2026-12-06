@@ -81,7 +81,7 @@ public record RingDensity(DensityFunction cheese, DensityFunction spag1, Density
         else {
             double hallN = c[11], relief = c[13];
             // halls
-            double th = 0.55 - 0.6 * c[4];
+            double th = 0.45 - 0.6 * c[4];
             double k = Math.max(0, Math.min(1, (hallN - th) / 0.25));
             double yF = c[5] + relief * 12, yC = c[6] + relief * 20;
             double yCe = yF + (yC - yF) * Math.sqrt(k);
@@ -94,8 +94,8 @@ public record RingDensity(DensityFunction cheese, DensityFunction spag1, Density
             }
             // cheese and spaghetti
             SinglePointContext p = new SinglePointContext(x, y, z);
-            double dCheese = (cheese.compute(p) - c[9]) * 8;
-            double dSpag = c[10] <= 0 ? 9 : (Math.max(Math.abs(spag1.compute(p)), Math.abs(spag2.compute(p))) - c[10]) * 16;
+            double dCheese = (cheese.compute(p) - c[9] - 0.08) * 8;
+            double dSpag = c[10] <= 0 ? 9 : (Math.max(Math.abs(spag1.compute(p)), Math.abs(spag2.compute(p))) - c[10] * 1.4) * 16;
             if (STATS && SAMPLES.size() < 20000 && ((x * 31 + y * 17 + z) & 63) == 0)
                 SAMPLES.add(new double[]{c[11], c[12], c[13], cheese.compute(p), Math.max(Math.abs(spag1.compute(p)), Math.abs(spag2.compute(p)))});
             dens = Math.min(Math.min(dHall, dChasm), Math.min(dCheese, dSpag));
