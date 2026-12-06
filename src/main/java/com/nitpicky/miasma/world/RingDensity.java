@@ -55,6 +55,10 @@ public record RingDensity(DensityFunction cheese, DensityFunction spag1, Density
             new Profile(0.00, 60, 60, 0.00, 20, -2.00, 0.00), // mantle
     };
 
+    /** CI smoke test only: raw noise samples (hall, chasm, relief, cheese, spaghetti). */
+    public static final boolean STATS = Boolean.getBoolean("miasma.smoke");
+    public static final java.util.List<double[]> SAMPLES = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
     private static final ThreadLocal<Object[]> COLUMN = ThreadLocal.withInitial(() -> new Object[]{null, new double[14]});
 
     @Override
@@ -92,6 +96,8 @@ public record RingDensity(DensityFunction cheese, DensityFunction spag1, Density
             SinglePointContext p = new SinglePointContext(x, y, z);
             double dCheese = (cheese.compute(p) - c[9]) * 8;
             double dSpag = c[10] <= 0 ? 9 : (Math.max(Math.abs(spag1.compute(p)), Math.abs(spag2.compute(p))) - c[10]) * 16;
+            if (STATS && SAMPLES.size() < 20000 && ((x * 31 + y * 17 + z) & 63) == 0)
+                SAMPLES.add(new double[]{c[11], c[12], c[13], cheese.compute(p), Math.max(Math.abs(spag1.compute(p)), Math.abs(spag2.compute(p)))});
             dens = Math.min(Math.min(dHall, dChasm), Math.min(dCheese, dSpag));
         }
 

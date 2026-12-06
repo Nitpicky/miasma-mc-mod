@@ -49,6 +49,16 @@ final class SmokeTest {
         for (int i = 0; i < 40; i++) d.field.step(0.5, d.clock + i * 600L, new it.unimi.dsi.fastutil.longs.LongOpenHashSet(new long[]{MiasmaField.key(5, 5), MiasmaField.key(-8, 3)}));
         LOG.info("[miasma smoke] field at ring 2: {} ; at hub: {} ; shrines lit {} ; spawn {}", d.field.density(5 * 64 + 10, 5 * 64 + 10, d.clock),
                 d.field.density(0, 0, d.clock), d.lit.size(), level.getSharedSpawnPos());
+        String[] names = {"hall", "chasm", "relief", "cheese", "spag"};
+        java.util.List<double[]> samples = new java.util.ArrayList<>(com.nitpicky.miasma.world.RingDensity.SAMPLES);
+        for (int k = 0; k < names.length; k++) {
+            final int kk = k;
+            double[] v = samples.stream().mapToDouble(a -> a[kk]).sorted().toArray();
+            if (v.length == 0) continue;
+            StringBuilder sb = new StringBuilder();
+            for (int q : new int[]{1, 5, 10, 25, 50, 75, 90, 95, 99}) sb.append(String.format(" p%d=%.3f", q, v[Math.min(v.length - 1, v.length * q / 100)]));
+            LOG.info("[miasma smoke] noise {} n={}{}", names[k], v.length, sb);
+        }
         LOG.info("[miasma smoke] RESULT {}", failures == 0 ? "OK" : "FAILED");
         server.halt(false);
     }
