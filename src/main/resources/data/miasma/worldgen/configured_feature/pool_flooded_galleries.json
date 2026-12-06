@@ -1,0 +1,13 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:flooded_galleries",
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 54
+  }
+}

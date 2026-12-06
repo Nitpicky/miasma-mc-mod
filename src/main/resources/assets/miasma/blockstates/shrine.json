@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "miasma:block/shrine"
+    },
+    "lit=true": {
+      "model": "miasma:block/shrine_lit"
+    }
+  }
+}

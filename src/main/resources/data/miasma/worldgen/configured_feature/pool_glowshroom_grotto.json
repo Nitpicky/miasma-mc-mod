@@ -1,0 +1,13 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:glowshroom_grotto",
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 42
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:magma_rift",
+    "fluid": {
+      "Name": "minecraft:lava",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 24
+  }
+}

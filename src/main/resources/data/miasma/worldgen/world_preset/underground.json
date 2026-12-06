@@ -1,0 +1,49 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "miasma:underground",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "miasma:underground",
+        "biome_source": {
+          "type": "miasma:rings",
+          "biomes": [
+            "miasma:lush_caverns",
+            "miasma:dripstone_hollows",
+            "miasma:glowshroom_grotto",
+            "miasma:flooded_galleries",
+            "miasma:amethyst_geodes",
+            "miasma:rootwood_tangle",
+            "miasma:sunken_ruins",
+            "miasma:fungal_rot_bog",
+            "miasma:magma_rift",
+            "miasma:sculk_abyss",
+            "miasma:frozen_underlake",
+            "miasma:mantle"
+          ]
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}

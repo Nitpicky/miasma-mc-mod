@@ -1,0 +1,13 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:fungal_rot_bog",
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 32
+  }
+}

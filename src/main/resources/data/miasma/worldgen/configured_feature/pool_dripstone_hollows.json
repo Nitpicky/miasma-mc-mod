@@ -1,0 +1,13 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:dripstone_hollows",
+    "fluid": {
+      "Name": "minecraft:lava",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 16
+  }
+}

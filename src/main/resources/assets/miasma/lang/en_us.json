@@ -1,0 +1,22 @@
+{
+  "generator.miasma.underground": "Miasma Underground",
+  "block.miasma.hardstone": "Hardstone",
+  "block.miasma.deeprock": "Deeprock",
+  "block.miasma.abyssal_rock": "Abyssal Rock",
+  "block.miasma.lantern": "Miasma Lantern",
+  "block.miasma.shrine": "Shrine",
+  "death.attack.miasma": "%1$s was swallowed by the miasma",
+  "death.attack.miasma.player": "%1$s was swallowed by the miasma while fleeing %2$s",
+  "biome.miasma.lush_caverns": "Lush Caverns",
+  "biome.miasma.dripstone_hollows": "Dripstone Hollows",
+  "biome.miasma.glowshroom_grotto": "Glowshroom Grotto",
+  "biome.miasma.flooded_galleries": "Flooded Galleries",
+  "biome.miasma.amethyst_geodes": "Amethyst Geodes",
+  "biome.miasma.rootwood_tangle": "Rootwood Tangle",
+  "biome.miasma.sunken_ruins": "Sunken Ruins",
+  "biome.miasma.fungal_rot_bog": "Fungal Rot Bog",
+  "biome.miasma.magma_rift": "Magma Rift",
+  "biome.miasma.sculk_abyss": "Sculk Abyss",
+  "biome.miasma.frozen_underlake": "Frozen Underlake",
+  "biome.miasma.mantle": "Mantle"
+}

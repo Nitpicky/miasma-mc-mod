@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "miasma:block/lantern"
+    },
+    "lit=true": {
+      "model": "miasma:block/lantern_lit"
+    }
+  }
+}

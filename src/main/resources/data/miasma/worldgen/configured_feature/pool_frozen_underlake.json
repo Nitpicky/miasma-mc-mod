@@ -1,0 +1,16 @@
+{
+  "type": "miasma:fluid_pool",
+  "config": {
+    "biome": "miasma:frozen_underlake",
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "level": 50,
+    "top": {
+      "Name": "minecraft:packed_ice"
+    }
+  }
+}
